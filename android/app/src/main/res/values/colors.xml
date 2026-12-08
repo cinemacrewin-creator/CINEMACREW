@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Royal Ivory: ivory #F2EEE5, navy #18263A, gold #B38A42 -->
+    <color name="ic_launcher_background">#18263A</color>
+    <color name="splash_background">#18263A</color>
+    <color name="app_background">#F2EEE5</color>
+</resources>
