@@ -74,7 +74,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
               const SizedBox(height: 16),
               Text('Admin login', style: AppText.heading(30, weight: FontWeight.w800)),
               const SizedBox(height: 6),
-              Text('For CinemaCrew staff only. Review profiles, casting calls and categories.',
+              Text('For CinemaCinema staff only. Review profiles, casting calls and categories.',
                   style: AppText.ui(14.5, color: AppColors.inkMuted)),
               const SizedBox(height: 28),
               LabeledField(

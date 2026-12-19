@@ -6,7 +6,9 @@ import '../data/models/craft_category.dart';
 import '../data/models/matching.dart';
 import '../data/models/opportunity.dart';
 import '../data/models/reel.dart';
+import '../data/models/review.dart';
 import '../data/models/professional.dart';
+import '../data/repositories/mock/mock_repositories.dart' show MockReviewRepository;
 import '../data/repositories/repositories.dart';
 
 class AppSettings {
@@ -58,7 +60,8 @@ class AppState extends ChangeNotifier {
     required this.notificationRepo,
     required this.opportunityRepo,
     required this.reelRepo,
-  });
+    ReviewRepository? reviewRepo,
+  }) : reviewRepo = reviewRepo ?? MockReviewRepository();
 
   final ProfessionalRepository professionalRepo;
   final CategoryRepository categoryRepo;
@@ -66,6 +69,10 @@ class AppState extends ChangeNotifier {
   final NotificationRepository notificationRepo;
   final OpportunityRepository opportunityRepo;
   final ReelRepository reelRepo;
+  final ReviewRepository reviewRepo;
+
+  List<Review> _reviews = [];
+  final Set<String> _helpful = {};
 
   List<Reel> _reels = [];
   final Set<String> _likedReels = {};
@@ -112,12 +119,14 @@ class AppState extends ChangeNotifier {
       opportunityRepo.fetchAll(),
       opportunityRepo.fetchApplications(),
       reelRepo.fetchAll(),
+      reviewRepo.fetchAll(),
     ]);
     _professionals = [...results[0] as List<Professional>];
     _categories = [...results[1] as List<CraftCategory>];
     _opportunities = [...results[2] as List<Opportunity>];
     _applications = [...results[3] as List<Application>];
     _reels = [...results[4] as List<Reel>];
+    _reviews = [...results[5] as List<Review>];
     _loaded = true;
     notifyListeners();
   }
@@ -159,7 +168,7 @@ class AppState extends ChangeNotifier {
       AppNotification(
         id: 'welcome_${u.id}',
         kind: NotificationKind.system,
-        title: 'Welcome to CinemaCrew, ${u.firstName}',
+        title: 'Welcome to CinemaCinema, ${u.firstName}',
         body: 'Create your professional profile so producers and casting teams can discover you.',
         time: DateTime.now(),
       ),
@@ -480,6 +489,57 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // --------------------------------------------------------------- reviews
+  /// Movie reviews, newest first.
+  List<Review> get reviews => [..._reviews]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+  /// Members and admins can review movies; guests can't.
+  bool get canReview => _user != null;
+
+  bool canDeleteReview(Review r) => isAdmin || (_user != null && r.authorId == (myProfile?.id ?? _user!.id));
+
+  bool isHelpful(String reviewId) => _helpful.contains(reviewId);
+  int helpfulCount(Review r) => r.helpful + (_helpful.contains(r.id) ? 1 : 0);
+
+  void toggleHelpful(String reviewId) {
+    _helpful.contains(reviewId) ? _helpful.remove(reviewId) : _helpful.add(reviewId);
+    notifyListeners();
+  }
+
+  /// Posts a movie review as the signed-in member or admin.
+  Future<Review> addReview({
+    required String movieTitle,
+    required int rating,
+    required String text,
+    String? language,
+  }) async {
+    final u = _user;
+    if (u == null) throw StateError('Log in to write a review');
+    final me = u.isAdmin ? null : myProfile;
+    final review = await reviewRepo.save(Review(
+      id: 'rev_${DateTime.now().microsecondsSinceEpoch}',
+      movieTitle: movieTitle.trim(),
+      language: (language?.trim().isEmpty ?? true) ? null : language!.trim(),
+      authorId: me?.id ?? u.id,
+      authorName: me?.name ?? u.name,
+      authorPhoto: me?.photo ?? '',
+      authorIsAdmin: u.isAdmin,
+      rating: rating.clamp(1, 5),
+      text: text.trim(),
+      createdAt: DateTime.now(),
+    ));
+    _reviews.insert(0, review);
+    notifyListeners();
+    return review;
+  }
+
+  Future<void> deleteReview(Review r) async {
+    if (!canDeleteReview(r)) return;
+    await reviewRepo.delete(r.id);
+    _reviews.removeWhere((e) => e.id == r.id);
+    notifyListeners();
+  }
+
   // ------------------------------------------------- auditions & events
   String? get homeCity => _homeCity;
   void setHomeCity(String? city) {
@@ -704,7 +764,7 @@ class AppState extends ChangeNotifier {
     if (owner != null && status != ProfileStatus.pending) {
       status == ProfileStatus.approved
           ? _pushNotification(NotificationKind.approval, 'Profile approved',
-              'Your profile passed review and is now visible in the CinemaCrew directory.', toUserId: owner)
+              'Your profile passed review and is now visible in the CinemaCinema directory.', toUserId: owner)
           : _pushNotification(NotificationKind.rejected, 'Profile needs changes',
               'Your profile was not approved. Please update your details and resubmit.', toUserId: owner);
       notifyListeners();

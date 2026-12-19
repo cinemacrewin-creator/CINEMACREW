@@ -179,7 +179,7 @@ class _ListingScreenState extends State<ListingScreen> {
                             curve: Motion.ease,
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             decoration: BoxDecoration(
-                              color: _who == f ? AppColors.bg : Colors.transparent,
+                              color: _who == f ? AppColors.surface : Colors.transparent,
                               borderRadius: BorderRadius.circular(10),
                               boxShadow: _who == f ? AppColors.softShadow : null,
                             ),

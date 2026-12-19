@@ -58,14 +58,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: AppColors.ivory,
+        backgroundColor: AppColors.gold,
         body: Stack(fit: StackFit.expand, children: [
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFF7F4EC), AppColors.ivory, Color(0xFFE6DCC8)],
+                colors: [Color(0xFFF2AC2A), AppColors.gold, Color(0xFFDD8E06)],
               ),
             ),
           ),
@@ -118,16 +118,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                 Container(
                   padding: EdgeInsets.fromLTRB(16, 46, 16, pad.bottom + 14),
                   decoration: const BoxDecoration(
-                    gradient: AppColors.navyGradient,
+                    color: AppColors.surface,
                     borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                    boxShadow: [BoxShadow(color: Color(0x40182638), blurRadius: 24, offset: Offset(0, -4))],
+                    boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 24, offset: Offset(0, -4))],
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                    Text('Every Talent\nDeserves a Platform.', style: AppText.heading(32, weight: FontWeight.w700, height: 1.1, color: AppColors.ivory)),
+                    Text('Every Talent\nDeserves a Platform.', style: AppText.heading(32, weight: FontWeight.w700, height: 1.1, color: AppColors.ink)),
                     const SizedBox(height: 10),
                     Text(
                       'Discover and showcase actors, directors, cinematographers and every craft that brings a film to life.',
-                      style: AppText.ui(14.5, color: const Color(0xFFC9CED6)),
+                      style: AppText.ui(14.5, color: AppColors.inkMuted),
                     ),
                     const SizedBox(height: 22),
                     GoldButton(label: 'Get Started', icon: Icons.arrow_forward_rounded, onPressed: _enterAsGuest),
@@ -136,9 +136,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                       Expanded(
                         child: OutlineAction(
                           label: 'Login',
-                          color: AppColors.ivory,
-                          borderColor: const Color(0x66F2EEE5),
-                          background: Colors.transparent,
                           onPressed: () => Routes.openLogin(context),
                         ),
                       ),
@@ -146,9 +143,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                       Expanded(
                         child: OutlineAction(
                           label: 'Register',
-                          color: AppColors.ivory,
-                          borderColor: const Color(0x66F2EEE5),
-                          background: Colors.transparent,
                           onPressed: () => Routes.openRegister(context),
                         ),
                       ),
@@ -160,37 +154,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
                         borderRadius: 20,
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(color: const Color(0x1AF2EEE5), borderRadius: BorderRadius.circular(20)),
+                          decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(20)),
                           child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            const Icon(Icons.admin_panel_settings_outlined, size: 16, color: AppColors.gold),
+                            const Icon(Icons.admin_panel_settings_outlined, size: 16, color: AppColors.brandDeep),
                             const SizedBox(width: 8),
-                            Text('ADMIN LOGIN', style: AppText.tech(11, color: AppColors.ivory, weight: FontWeight.w700)),
+                            Text('ADMIN LOGIN', style: AppText.tech(11, color: AppColors.ink, weight: FontWeight.w700)),
                             const SizedBox(width: 6),
-                            const Icon(Icons.chevron_right, size: 16, color: Color(0xFFC9CED6)),
+                            const Icon(Icons.chevron_right, size: 16, color: AppColors.inkMuted),
                           ]),
                         ),
                       ),
                     ),
                   ]),
-                ),
-                // Torn-paper wordmark straddling the card edge.
-                Positioned(
-                  top: -24,
-                  left: 0,
-                  right: 0,
-                  child: Center(
-                    child: Transform.rotate(
-                      angle: -0.025,
-                      child: AnimatedBuilder(
-                        animation: _intro,
-                        builder: (_, child) => Opacity(
-                          opacity: _introAt(0.5, 0.2),
-                          child: Transform.scale(scale: 0.7 + 0.3 * _introAt(0.5, 0.35, curve: Curves.easeOutBack), child: child),
-                        ),
-                        child: const Wordmark(size: 18, large: true),
-                      ),
-                    ),
-                  ),
                 ),
               ]),
             ),
@@ -225,7 +200,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
           child: Opacity(
             opacity: _introAt(0.6, 0.3) * (0.7 + 0.3 * math.sin(2 * math.pi * (t * 8 + phase))),
             child: Text(text,
-                style: AppText.heading(16, weight: FontWeight.w600, color: const Color(0x8C18263A)).copyWith(letterSpacing: 16 * 0.16)),
+                style: AppText.heading(16, weight: FontWeight.w600, color: const Color(0x991A1A1A)).copyWith(letterSpacing: 16 * 0.16)),
           ),
         );
 
@@ -235,13 +210,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> with TickerProviderStateM
       word('ACTION', 0.06, 0.40, 0.8),
       place(0, 0.04, 0.06, -0.08, MovieCameraProp(width: w * 0.34, t: t * 6)),
       place(1, 0.70, 0.02, 0, FilmReelProp(width: w * 0.28, t: t * 4)),
-      place(2, 0.53, 0.12, 0, TwinkleStar(size: 24, t: t * 7, color: AppColors.gold)),
+      place(2, 0.53, 0.12, 0, TwinkleStar(size: 24, t: t * 7, color: AppColors.ivory)),
       place(3, 0.36, 0.28, -0.08, Clapperboard(width: w * 0.30, open: _clapCycle(t))),
       place(4, 0.04, 0.54, -0.22, TicketProp(width: w * 0.28)),
       place(5, 0.68, 0.46, -0.18, MegaphoneProp(width: w * 0.30, t: t * 6)),
       place(6, 0.34, 0.64, 0.05, PopcornProp(width: w * 0.22, t: t * 5)),
       place(7, 0.64, 0.80, 0.12, Glasses3DProp(width: w * 0.26)),
-      place(8, 0.88, 0.70, 0, TwinkleStar(size: 18, t: t * 9 + 0.3, color: AppColors.gold)),
+      place(8, 0.88, 0.70, 0, TwinkleStar(size: 18, t: t * 9 + 0.3, color: AppColors.ivory)),
       place(9, 0.12, 0.86, 0, TwinkleStar(size: 16, t: t * 8 + 0.6, color: AppColors.ink)),
     ];
   }
@@ -279,7 +254,7 @@ class _SpotlightPainter extends CustomPainter {
         ..shader = RadialGradient(
           center: Alignment((origin.dx / s.width) * 2 - 1, -1),
           radius: 1.3,
-          colors: const [Color(0x55B38A42), Color(0x1FB38A42), Color(0x00B38A42)],
+          colors: const [Color(0x66FFF8EC), Color(0x26FFF8EC), Color(0x00FFF8EC)],
           stops: const [0, 0.5, 1],
         ).createShader(Offset.zero & s)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18),

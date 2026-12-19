@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../reviews/reviews_screen.dart';
 import '../../core/format.dart';
 import '../../core/routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -258,6 +259,13 @@ class AdminDashboardScreen extends StatelessWidget {
           title: 'Casting calls & events',
           subtitle: 'Approve member postings before they reach matching members',
           onTap: () => Routes.openAdminPostings(context),
+        ),
+        const SizedBox(height: 8),
+        _NavTile(
+          icon: Icons.rate_review_outlined,
+          title: 'Movie reviews',
+          subtitle: 'Write movie reviews and remove inappropriate ones',
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ReviewsScreen(standalone: true))),
         ),
       ]),
     );

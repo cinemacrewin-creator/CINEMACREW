@@ -159,7 +159,7 @@ class OutlineAction extends StatelessWidget {
     this.color = AppColors.ink,
     this.borderColor = AppColors.border,
     this.pill = false,
-    this.background = AppColors.bg,
+    this.background = AppColors.surface,
   });
 
   final String label;
@@ -229,11 +229,11 @@ class RoundIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color bg, fg, line;
     if (translucent) {
-      bg = active ? AppColors.brand : AppColors.shade.withValues(alpha: 0.45);
-      fg = active ? AppColors.onBrand : AppColors.onMedia;
-      line = active ? AppColors.brand : AppColors.mediaBorder;
+      bg = active ? AppColors.gold : AppColors.shade.withValues(alpha: 0.45);
+      fg = active ? AppColors.ink : AppColors.onMedia;
+      line = active ? AppColors.gold : AppColors.mediaBorder;
     } else {
-      bg = active ? AppColors.brandTint : AppColors.bg;
+      bg = active ? AppColors.brandTint : AppColors.surface;
       fg = active ? AppColors.brandText : AppColors.ink;
       line = active ? AppColors.brandDeep.withValues(alpha: 0.5) : AppColors.border;
     }

@@ -194,7 +194,7 @@ class _ReelPageState extends State<_ReelPage> {
               clipBehavior: Clip.hardEdge,
               child: SizedBox(width: c.value.size.width, height: c.value.size.height, child: VideoPlayer(c)),
             ),
-          if (!ready && !_failed) const Center(child: CircularProgressIndicator(color: AppColors.brand)),
+          if (!ready && !_failed) const Center(child: CircularProgressIndicator(color: AppColors.gold)),
           if (_failed)
             Center(
               child: Padding(
@@ -251,7 +251,7 @@ class _ReelPageState extends State<_ReelPage> {
               if (pro != null && !mine)
                 _RailButton(
                   icon: state.isShortlisted(pro.id) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-                  color: state.isShortlisted(pro.id) ? AppColors.brand : AppColors.onMedia,
+                  color: state.isShortlisted(pro.id) ? AppColors.gold : AppColors.onMedia,
                   label: 'Shortlist',
                   onTap: () => state.toggleShortlist(pro.id),
                 ),
@@ -307,7 +307,7 @@ class _ReelPageState extends State<_ReelPage> {
                           ),
                           if (pro.isVerified) ...[
                             const SizedBox(width: 4),
-                            const Icon(Icons.verified_rounded, size: 15, color: AppColors.brand),
+                            const Icon(Icons.verified_rounded, size: 15, color: AppColors.gold),
                           ],
                         ]),
                         Text('${state.categoryById(pro.craftId).singular} · ${pro.city}',
@@ -346,7 +346,7 @@ class _ReelPageState extends State<_ReelPage> {
                   allowScrubbing: true,
                   padding: EdgeInsets.zero,
                   colors: const VideoProgressColors(
-                    playedColor: AppColors.brand,
+                    playedColor: AppColors.gold,
                     bufferedColor: Color(0x55FFFFFF),
                     backgroundColor: Color(0x22FFFFFF),
                   ),

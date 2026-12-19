@@ -7,13 +7,14 @@ import '../auditions/auditions_screen.dart';
 import '../explore/explore_screen.dart';
 import '../my_profile/my_profile_screen.dart';
 import '../reels/reels_screen.dart';
+import '../reviews/reviews_screen.dart';
 
 /// Bottom padding each tab leaves so the last item clears the nav bar.
 const kNavClearance = 32.0;
 
 /// Tab indices.
 abstract final class Tabs {
-  static const discover = 0, reels = 1, events = 2, profile = 3;
+  static const discover = 0, reels = 1, events = 2, reviews = 3, profile = 4;
 }
 
 class MainShell extends StatefulWidget {
@@ -36,6 +37,7 @@ class _MainShellState extends State<MainShell> {
     NavItem('Discover', Icons.explore_outlined, Icons.explore),
     NavItem('Reels', Icons.slow_motion_video_outlined, Icons.slow_motion_video_rounded),
     NavItem('Events', Icons.campaign_outlined, Icons.campaign),
+    NavItem('Reviews', Icons.rate_review_outlined, Icons.rate_review),
     NavItem('Profile', Icons.person_outline, Icons.person),
   ];
 
@@ -48,6 +50,7 @@ class _MainShellState extends State<MainShell> {
         Tabs.discover => const ExploreScreen(),
         Tabs.reels => const ReelsScreen(),
         Tabs.events => const AuditionsScreen(),
+        Tabs.reviews => const ReviewsScreen(),
         _ => const MyProfileScreen(),
       };
 

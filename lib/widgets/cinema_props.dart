@@ -8,11 +8,11 @@ import '../core/theme/app_text.dart';
 // vector (CustomPaint), so they stay crisp at any size. `t` is a 0–1 loop
 // value used to animate each prop.
 
-const _ink = Color(0xFF18263A);
+const _ink = Color(0xFF1A1A1A);
 const _red = Color(0xFFC6303A); // only for 3D-glasses lens and REC light
-const _gold = Color(0xFFB38A42);
-const _goldDeep = Color(0xFF7F6125);
-const _cream = Color(0xFFF2EEE5);
+const _gold = Color(0xFFEB9A0A);
+const _goldDeep = Color(0xFF8A5300);
+const _cream = Color(0xFFFFF8EC);
 const _silver = Color(0xFFC9CCD6);
 const _cyan = Color(0xFF3FC7D9);
 

@@ -293,7 +293,7 @@ class _ShowreelCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: AppColors.brandGradient,
-                  boxShadow: [BoxShadow(color: AppColors.brand.withValues(alpha: 0.35), blurRadius: 24)],
+                  boxShadow: [BoxShadow(color: AppColors.gold.withValues(alpha: 0.35), blurRadius: 24)],
                 ),
                 child: const Icon(Icons.play_arrow_rounded, color: AppColors.shade, size: 34),
               ),

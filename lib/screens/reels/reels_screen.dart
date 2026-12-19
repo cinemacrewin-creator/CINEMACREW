@@ -212,8 +212,8 @@ class _ReelsScreenState extends State<ReelsScreen> {
                             width: 18,
                             height: 18,
                             alignment: Alignment.center,
-                            decoration: const BoxDecoration(color: AppColors.brand, shape: BoxShape.circle),
-                            child: Text('$_extraFilters', style: AppText.ui(10, weight: FontWeight.w800, color: AppColors.onBrand)),
+                            decoration: const BoxDecoration(color: AppColors.gold, shape: BoxShape.circle),
+                            child: Text('$_extraFilters', style: AppText.ui(10, weight: FontWeight.w800, color: AppColors.ink)),
                           ),
                         ),
                     ]),
@@ -265,12 +265,12 @@ class _CraftChip extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: selected ? AppColors.brand : AppColors.shade.withValues(alpha: 0.45),
+              color: selected ? AppColors.gold : AppColors.shade.withValues(alpha: 0.45),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: selected ? AppColors.brand : AppColors.mediaBorder),
+              border: Border.all(color: selected ? AppColors.gold : AppColors.mediaBorder),
             ),
             child: Text(label,
-                style: AppText.ui(13, weight: FontWeight.w700, color: selected ? AppColors.onBrand : AppColors.onMedia)),
+                style: AppText.ui(13, weight: FontWeight.w700, color: selected ? AppColors.ink : AppColors.onMedia)),
           ),
         ),
       );
@@ -289,7 +289,7 @@ class _SheetChip extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: selected ? AppColors.ink : AppColors.bg,
+            color: selected ? AppColors.ink : AppColors.surface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: selected ? AppColors.ink : AppColors.border, width: 1.2),
           ),

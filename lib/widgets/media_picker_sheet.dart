@@ -107,7 +107,7 @@ class _PickerSheetState extends State<_PickerSheet> {
                       decoration: BoxDecoration(
                         color: sel ? AppColors.shade.withValues(alpha: 0.35) : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: sel ? AppColors.brand : Colors.transparent, width: 2),
+                        border: Border.all(color: sel ? AppColors.gold : Colors.transparent, width: 2),
                       ),
                     ),
                     Positioned(
@@ -122,7 +122,7 @@ class _PickerSheetState extends State<_PickerSheet> {
                           shape: BoxShape.circle,
                           gradient: sel ? AppColors.brandGradient : null,
                           color: sel ? null : AppColors.shade.withValues(alpha: 0.4),
-                          border: Border.all(color: sel ? AppColors.brand : AppColors.onMedia),
+                          border: Border.all(color: sel ? AppColors.gold : AppColors.onMedia),
                         ),
                         child: sel
                             ? Text(widget.max == 1 ? '✓' : '${idx + 1}',

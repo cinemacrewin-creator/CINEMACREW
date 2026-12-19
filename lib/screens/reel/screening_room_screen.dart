@@ -98,7 +98,7 @@ class _ScreeningRoomScreenState extends State<ScreeningRoomScreen> with SingleTi
         iconTheme: const IconThemeData(color: AppColors.onMedia),
         leading: IconButton(icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 30), onPressed: () => Navigator.pop(context)),
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const MonoLabel('Screening room', color: AppColors.brand, size: 9.5),
+          const MonoLabel('Screening room', color: AppColors.gold, size: 9.5),
           Text(reel.title, style: AppText.heading(16, color: AppColors.onMedia)),
         ]),
       ),
@@ -269,11 +269,11 @@ class _ScreeningRoomScreenState extends State<ScreeningRoomScreen> with SingleTi
                         borderColor: AppColors.mediaBorder,
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                         child: Row(children: [
-                          const Icon(Icons.bookmark, size: 16, color: AppColors.brand),
+                          const Icon(Icons.bookmark, size: 16, color: AppColors.gold),
                           const SizedBox(width: 10),
                           MonoLabel(Fmt.timecode(m.toDouble(), fps: reel.fps), color: AppColors.onMedia, size: 12),
                           const Spacer(),
-                          MonoLabel('Jump', color: AppColors.brand),
+                          MonoLabel('Jump', color: AppColors.gold),
                           IconButton(
                             icon: const Icon(Icons.close, size: 16, color: AppColors.onMediaMuted),
                             onPressed: () => state.removeBookmark(pro.id, m),
@@ -381,9 +381,9 @@ class _Scrubber extends StatelessWidget {
                   width: active ? 16 : 12,
                   height: active ? 16 : 12,
                   decoration: BoxDecoration(
-                    color: AppColors.brand,
+                    color: AppColors.gold,
                     shape: BoxShape.circle,
-                    boxShadow: [BoxShadow(color: AppColors.brand.withValues(alpha: 0.5), blurRadius: active ? 12 : 6)],
+                    boxShadow: [BoxShadow(color: AppColors.gold.withValues(alpha: 0.5), blurRadius: active ? 12 : 6)],
                   ),
                 ),
               ),

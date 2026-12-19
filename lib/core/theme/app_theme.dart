@@ -69,18 +69,18 @@ abstract final class AppTheme {
       ),
       textSelectionTheme: const TextSelectionThemeData(
         cursorColor: AppColors.ink,
-        selectionColor: Color(0x55B38A42),
+        selectionColor: Color(0x55EB9A0A),
         selectionHandleColor: AppColors.brandDeep,
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.bg,
+        backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         dragHandleColor: AppColors.border,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.bg,
+        backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titleTextStyle: AppText.heading(18),
@@ -93,7 +93,7 @@ abstract final class AppTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.ink,
         contentTextStyle: AppText.ui(14, color: Colors.white),
-        actionTextColor: AppColors.brand,
+        actionTextColor: AppColors.gold,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       switchTheme: SwitchThemeData(
@@ -110,7 +110,7 @@ abstract final class AppTheme {
         activeTrackColor: AppColors.ink,
         inactiveTrackColor: AppColors.surfaceAlt,
         thumbColor: AppColors.brand,
-        overlayColor: Color(0x22B38A42),
+        overlayColor: Color(0x22EB9A0A),
         valueIndicatorColor: AppColors.ink,
         rangeThumbShape: RoundRangeSliderThumbShape(enabledThumbRadius: 10),
       ),
@@ -125,7 +125,7 @@ abstract final class AppTheme {
         dividerColor: AppColors.border,
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: AppColors.bg,
+        color: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         textStyle: AppText.ui(14),
         shape: RoundedRectangleBorder(
@@ -134,7 +134,7 @@ abstract final class AppTheme {
         ),
       ),
       datePickerTheme: DatePickerThemeData(
-        backgroundColor: AppColors.bg,
+        backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         headerBackgroundColor: AppColors.ink,
         headerForegroundColor: Colors.white,

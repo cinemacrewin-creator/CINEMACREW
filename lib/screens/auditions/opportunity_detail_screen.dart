@@ -294,7 +294,7 @@ class _Requirements extends StatelessWidget {
         child: Row(children: [
           const Icon(Icons.public_rounded, color: AppColors.success),
           const SizedBox(width: 12),
-          Expanded(child: Text('Open to all CinemaCrew members', style: AppText.ui(14, weight: FontWeight.w500))),
+          Expanded(child: Text('Open to all CinemaCinema members', style: AppText.ui(14, weight: FontWeight.w500))),
         ]),
       );
     }

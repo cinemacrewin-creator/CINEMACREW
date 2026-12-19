@@ -100,7 +100,7 @@ class _Tile extends StatelessWidget {
         curve: Motion.ease,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: n.read ? AppColors.bg : AppColors.brandTint.withValues(alpha: 0.5),
+          color: n.read ? AppColors.surface : AppColors.brandTint.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: n.read ? AppColors.border : AppColors.brand.withValues(alpha: 0.5)),
         ),

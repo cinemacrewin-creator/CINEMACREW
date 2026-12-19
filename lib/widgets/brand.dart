@@ -63,7 +63,7 @@ class _TornClipper extends CustomClipper<Path> {
   bool shouldReclip(_TornClipper old) => old.seed != seed;
 }
 
-/// "CINEMACREW" lockup: icon + condensed caps (compact headers),
+/// "CINEMACINEMA" lockup: icon + condensed caps (compact headers),
 /// or the torn-paper serif treatment ([large]).
 class Wordmark extends StatelessWidget {
   const Wordmark({super.key, this.size = 18, this.onMedia = false, this.large = false});
@@ -75,7 +75,7 @@ class Wordmark extends StatelessWidget {
   Widget build(BuildContext context) {
     if (large) {
       return TornPaper(
-        child: Text('CINEMACREW', style: AppText.wordmark(size, tracking: 0.18)),
+        child: Text('CINEMACINEMA', style: AppText.wordmark(size, tracking: 0.18)),
       );
     }
     return Row(mainAxisSize: MainAxisSize.min, children: [
@@ -83,7 +83,7 @@ class Wordmark extends StatelessWidget {
       SizedBox(width: size * 0.6),
       Flexible(
         child: Text(
-          'CINEMACREW',
+          'CINEMACINEMA',
           overflow: TextOverflow.ellipsis,
           style: AppText.heading(size, weight: FontWeight.w700, color: onMedia ? AppColors.onMedia : AppColors.ink)
               .copyWith(letterSpacing: size * 0.08),
@@ -112,7 +112,7 @@ class _ClapperboardPainter extends CustomPainter {
   _ClapperboardPainter(this.open);
   final double open;
 
-  static const _black = Color(0xFF111A28);
+  static const _black = Color(0xFF141414);
   static final _outline = Paint()
     ..color = AppColors.gold
     ..style = PaintingStyle.stroke

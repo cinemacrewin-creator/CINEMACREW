@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>CinemaCrew</string>
+	<string>CinemaCinema</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,10 +46,10 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Cinema Crew uses your photo library so you can add profile photos, portfolio images, event posters and reels.</string>
+	<string>CinemaCinema uses your photo library so you can add profile photos, portfolio images, event posters and reels.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Cinema Crew uses the camera so you can take profile photos and record reels.</string>
+	<string>CinemaCinema uses the camera so you can take profile photos and record reels.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Cinema Crew uses the microphone to record sound for your reels.</string>
+	<string>CinemaCinema uses the microphone to record sound for your reels.</string>
 </dict>
 </plist>

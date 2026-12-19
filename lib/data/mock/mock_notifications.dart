@@ -31,7 +31,7 @@ List<AppNotification> buildMockNotifications() {
       id: 'n2',
       kind: NotificationKind.approval,
       title: 'Profile approved',
-      body: 'Your CinemaCrew profile passed review and is now visible to producers and casting teams.',
+      body: 'Your CinemaCinema profile passed review and is now visible to producers and casting teams.',
       time: now.subtract(const Duration(hours: 5)),
     ),
     AppNotification(
@@ -53,7 +53,7 @@ List<AppNotification> buildMockNotifications() {
     AppNotification(
       id: 'n5',
       kind: NotificationKind.system,
-      title: 'Welcome to CinemaCrew',
+      title: 'Welcome to CinemaCinema',
       body: 'Every talent deserves a platform. Start by exploring the 24 film crafts.',
       time: now.subtract(const Duration(days: 10)),
       read: true,

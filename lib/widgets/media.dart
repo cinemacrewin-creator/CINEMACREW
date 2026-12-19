@@ -201,7 +201,7 @@ class SurfaceCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: padding,
         decoration: BoxDecoration(
-          color: color ?? (elevated ? AppColors.bg : AppColors.surface),
+          color: color ?? (elevated ? Colors.white : AppColors.surface),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: borderColor ?? AppColors.border),
           boxShadow: elevated ? AppColors.softShadow : null,

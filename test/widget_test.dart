@@ -118,7 +118,8 @@ void main() {
     expect(find.text('CINEMA'), findsNWidgets(2));
     expect(find.text('CAMERA'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 900)); // after clap 3
-    expect(find.text('CINEMA'), findsNWidgets(3));
+    expect(find.text('ACTION'), findsOneWidget);
+    expect(find.text('CINEMA'), findsNWidgets(2)); // only two strips
     await tester.pump(const Duration(seconds: 3));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Get Started'), findsOneWidget);
@@ -159,5 +160,26 @@ void main() {
     final kids = s.search(craftId: 'actors', who: PeopleFilter.children);
     expect(kids.map((p) => p.id), containsAll(['pro_026', 'pro_027']));
     expect(s.search(craftId: 'actors', who: PeopleFilter.female).every((p) => p.gender == Gender.female && !p.isChild), isTrue);
+  });
+
+  test('members and admins can write movie reviews; guests cannot', () async {
+    final s = _state();
+    await s.load();
+    expect(s.reviews, isEmpty);
+    await expectLater(s.addReview(movieTitle: 'Guest Movie', rating: 5, text: 'Guest review attempt'), throwsStateError);
+    await s.login('demo@cinemacrew.app', 'demo1234');
+    final r = await s.addReview(movieTitle: 'Monsoon Letters', language: 'Telugu', rating: 4, text: 'Lovely rain scenes.');
+    expect(s.reviews.single.id, r.id);
+    expect(s.canDeleteReview(r), isTrue);
+    s.toggleHelpful(r.id);
+    expect(s.helpfulCount(r), 1);
+    await s.logout();
+    await s.loginAdmin('admin@cinemacrew.app', 'admin1234');
+    final a = await s.addReview(movieTitle: 'Silent Frame', rating: 5, text: 'A beautiful tribute to silent cinema.');
+    expect(a.authorIsAdmin, isTrue);
+    expect(s.reviews.length, 2);
+    expect(s.canDeleteReview(r), isTrue); // admins can moderate
+    await s.deleteReview(r);
+    expect(s.reviews.single.id, a.id);
   });
 }

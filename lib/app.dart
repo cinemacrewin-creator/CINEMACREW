@@ -13,7 +13,7 @@ class CinemaCrewApp extends StatelessWidget {
   Widget build(BuildContext context) => AppScope(
         state: state,
         child: MaterialApp(
-          title: 'CinemaCrew',
+          title: 'CinemaCinema',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           darkTheme: AppTheme.light(),

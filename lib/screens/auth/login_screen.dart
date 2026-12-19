@@ -206,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             const SizedBox(height: 24),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text('New to CinemaCrew? ', style: AppText.ui(14, color: AppColors.inkMuted)),
+              Text('New to CinemaCinema? ', style: AppText.ui(14, color: AppColors.inkMuted)),
               // Replace (not push) so Login and Register never stack on each other.
               LinkText('Create an account', onTap: () => Navigator.of(context).pushReplacement(
                     CinemaPageRoute(builder: (_) => const RegisterScreen()),

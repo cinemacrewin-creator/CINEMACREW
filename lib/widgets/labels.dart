@@ -175,7 +175,7 @@ class FilterPill extends StatelessWidget {
         curve: Motion.ease,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? AppColors.ink : AppColors.bg,
+          color: selected ? AppColors.ink : AppColors.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: selected ? AppColors.ink : AppColors.border, width: 1.2),
         ),

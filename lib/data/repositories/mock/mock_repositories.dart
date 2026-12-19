@@ -2,6 +2,7 @@ import '../../mock/mock_categories.dart';
 import '../../mock/mock_notifications.dart';
 import '../../mock/mock_opportunities.dart';
 import '../../mock/mock_reels.dart';
+import '../../models/review.dart';
 import '../../models/opportunity.dart';
 import '../../models/reel.dart';
 import '../../mock/mock_professionals.dart';
@@ -101,6 +102,31 @@ class MockReelRepository implements ReelRepository {
   @override
   Future<Reel> save(Reel r) async {
     await _latency(300);
+    final i = _store.indexWhere((e) => e.id == r.id);
+    i >= 0 ? _store[i] = r : _store.insert(0, r);
+    return r;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    await _latency(100);
+    _store.removeWhere((e) => e.id == id);
+  }
+}
+
+/// Starts empty: reviews come only from members and admins using the app.
+class MockReviewRepository implements ReviewRepository {
+  final List<Review> _store = [];
+
+  @override
+  Future<List<Review>> fetchAll() async {
+    await _latency(100);
+    return List.unmodifiable(_store);
+  }
+
+  @override
+  Future<Review> save(Review r) async {
+    await _latency(250);
     final i = _store.indexWhere((e) => e.id == r.id);
     i >= 0 ? _store[i] = r : _store.insert(0, r);
     return r;

@@ -451,7 +451,7 @@ class _TypeCard extends StatelessWidget {
         curve: Motion.ease,
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? tint : AppColors.bg,
+          color: selected ? tint : AppColors.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: selected ? ink : AppColors.border, width: selected ? 1.6 : 1.2),
         ),

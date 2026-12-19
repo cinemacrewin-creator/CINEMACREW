@@ -3,6 +3,7 @@ import '../models/app_user.dart';
 import '../models/craft_category.dart';
 import '../models/opportunity.dart';
 import '../models/reel.dart';
+import '../models/review.dart';
 import '../models/professional.dart';
 
 /// Backend-agnostic contracts. The demo ships with in-memory mock
@@ -61,4 +62,10 @@ abstract interface class AuthRepository {
   });
   Future<void> requestPasswordReset(String identifier);
   Future<void> logout();
+}
+
+abstract interface class ReviewRepository {
+  Future<List<Review>> fetchAll();
+  Future<Review> save(Review review);
+  Future<void> delete(String id);
 }

@@ -1,8 +1,8 @@
-# CinemaCrew — Interactive Demo
+# CinemaCinema — Interactive Demo
 
 **Every Talent Deserves a Platform.**
 
-CinemaCrew is a professional platform for the film industry where people can discover and showcase
+CinemaCinema is a professional platform for the film industry where people can discover and showcase
 professionals across 24 film crafts. Members can also post and apply for **auditions, crew calls and
 industry events**. Each posting is delivered directly to the members who match it.
 
@@ -86,7 +86,7 @@ open the camera or gallery. "Use demo sample images" is still offered for presen
 
 ---
 
-## Design language: "CinemaCrew Utility"
+## Design language: "CinemaCinema Utility"
 
 Built on **Material Design 3** (light). It borrows patterns from high-utility consumer apps:
 
@@ -119,17 +119,18 @@ sample profiles intentionally have no photos.
 
 ### Brand: icon, theme and splash
 
-- **Name:** CinemaCrew (home-screen label, splash, wordmark).
-- **App icon:** original artwork (no photography). A black clapperboard with its stick raised on a deep navy gradient, outlined in gold, with an ivory, and a white torn-paper strip reading **CINEMA** in Oswald Bold. Shipped as Android legacy and
+- **Name:** CinemaCinema (home-screen label, splash, wordmark).
+- **App icon:** original artwork (no photography). A black-and-white clapperboard with its stick raised on
+  poster yellow `#EB9A0A`, with a hand-lettered **cinema** below it. Shipped as Android legacy and
   adaptive icons (artwork kept inside the safe zone) and the full iOS set. Master:
   `assets/branding/app_icon_1024.png`.
 - **Theme "Cinema Collage":** taken from the poster.
-  - Colours (**Royal Ivory**): ivory `#F2EEE5` canvas and paper surfaces, navy `#18263A` text and dark
-    surfaces (splash, sign-in card, icon), gold `#B38A42` for buttons (navy text), active tab, badges and
-    highlights. Darker gold `#7F6125` is used for gold text on ivory.
+  - Colours (**Poster Yellow**): yellow `#EB9A0A` for buttons (charcoal text), the active nav pill,
+    badges, and the splash and icon canvas. Charcoal `#1A1A1A` for text. Warm cream `#FBF6EC` for the app
+    canvas, with white cards and inputs on top. A darker yellow (`brandText`) is used for yellow text on cream.
   - Type: Oswald condensed headings, Cormorant Garamond for the wide serif "CINEMA" wordmark, Inter for UI.
   - White **torn-paper** labels echo the poster's "CINEMA?" strip.
-- **Splash:** on red, a black clapperboard claps **3 times**. Each clap (with a haptic hit) stamps
+- **Splash:** on poster yellow, a black clapperboard claps **3 times**. Each clap (with a haptic hit) stamps
   a torn-paper **CINEMA** strip, building CINEMA · CINEMA · CINEMA. The tagline follows, then Welcome,
   which shows the poster as its hero image.
 
